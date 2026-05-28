@@ -6,6 +6,8 @@
     <a href="{{ route('siswa.buku.index') }}" class="btn btn-outline"><i class="fas fa-arrow-left"></i> Kembali ke Katalog</a>
 </div>
 
+@php $warna = $buku->kategori->warna; @endphp
+
 <div class="buku-detail-grid">
     <div class="buku-detail-cover">
         @if ($buku->cover && $buku->cover !== 'no-cover.jpg')
@@ -15,19 +17,21 @@
         @endif
     </div>
     <div>
-        <span class="badge" style="background:{{ $buku->kategori->warna }}22;color:{{ $buku->kategori->warna };margin-bottom:12px;display:inline-flex">{{ $buku->kategori->nama }}</span>
-        <h1 style="font-size:26px;font-weight:900;margin-bottom:16px;line-height:1.3">{{ $buku->judul }}</h1>
+        <span class="badge" style="background:{{ $warna }};color:#fff">{{ $buku->kategori->nama }}</span>
+        <h1 style="font-size:26px;font-weight:900;margin:12px 0 16px;line-height:1.3">{{ $buku->judul }}</h1>
 
-        <div style="display:grid;grid-template-columns:120px 1fr;gap:10px 20px;font-size:14px;margin-bottom:24px">
+        <div style="display:grid;grid-template-columns:130px 1fr;gap:10px 20px;font-size:14px;margin-bottom:24px">
             <div style="color:var(--muted)">Penulis</div><div style="font-weight:600">{{ $buku->penulis }}</div>
             <div style="color:var(--muted)">Penerbit</div><div style="font-weight:600">{{ $buku->penerbit }}</div>
             <div style="color:var(--muted)">Tahun</div><div style="font-weight:600">{{ $buku->tahun }}</div>
             <div style="color:var(--muted)">ISBN</div><div style="font-weight:600">{{ $buku->isbn }}</div>
             <div style="color:var(--muted)">Stok Tersedia</div>
             <div>
-                <span class="badge {{ $buku->jumlah_tersedia > 0 ? 'badge-green' : 'badge-red' }}">
-                    {{ $buku->jumlah_tersedia }} dari {{ $buku->jumlah }} eksemplar
-                </span>
+                @if ($buku->jumlah_tersedia > 0)
+                    <span class="badge badge-green">{{ $buku->jumlah_tersedia }} dari {{ $buku->jumlah }} eksemplar</span>
+                @else
+                    <span class="badge badge-red">Habis ({{ $buku->jumlah }} eksemplar)</span>
+                @endif
             </div>
         </div>
 
@@ -42,11 +46,11 @@
                 </button>
             </form>
         @elseif ($sedangMeminjam)
-            <div style="padding:14px 20px;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.3);border-radius:12px;display:inline-flex;align-items:center;gap:10px;color:#fcd34d;font-size:14px;font-weight:600">
+            <div style="padding:14px 20px;background:#fffbeb;border:1px solid #fde68a;border-radius:12px;display:inline-flex;align-items:center;gap:10px;color:#d97706;font-size:14px;font-weight:600">
                 <i class="fas fa-info-circle"></i> Kamu sedang meminjam buku ini
             </div>
         @else
-            <div style="padding:14px 20px;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);border-radius:12px;display:inline-flex;align-items:center;gap:10px;color:#fca5a5;font-size:14px;font-weight:600">
+            <div style="padding:14px 20px;background:#fef2f2;border:1px solid #fecaca;border-radius:12px;display:inline-flex;align-items:center;gap:10px;color:#dc2626;font-size:14px;font-weight:600">
                 <i class="fas fa-times-circle"></i> Stok buku sedang habis
             </div>
         @endif
